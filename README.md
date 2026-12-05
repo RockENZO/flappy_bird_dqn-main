@@ -26,7 +26,7 @@ The agent entry point runs **10,000 training episodes**, writes/overwrites `my_m
 
 `config.yml` defines game levels, physics, rendering and environment seed. The script’s training invocation explicitly enables the game window; do not assume the YAML’s `show_screen: false` makes this entry point headless. Levels and game-length settings affect results.
 
-The repository includes a checkpoint but no frozen multi-seed evaluation report, checkpoint provenance or documented performance comparison. Do not infer success rates, average scores or generalization from the presence of weights. The implementation and historical coursework remain the evidence available here; this documentation refresh does not retrain or evaluate the agent.
+The repository includes a checkpoint but no frozen multi-seed evaluation report, checkpoint provenance or documented performance comparison. Do not infer success rates, average scores or generalization from the presence of weights. The implementation and historical coursework remain the evidence available here; this documentation refresh does not retrain or evaluate the agent. The checked-in `my_model.ckpt` predates a fix to the fifth state feature (`distance_to_gap` in `MyAgent.build_state` previously subtracted a normalised gap centre from a pixel `bird_y`), so it was trained on different inputs than the current code produces; it has not been retrained or re-evaluated since. Run `python -m unittest discover -s tests` to check the state features.
 
 ## Repository map
 
