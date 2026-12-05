@@ -51,8 +51,9 @@ class MyAgent:
         pipes = state['pipes']
         if pipes:
             pipe_x = pipes[0]['x'] / state['screen_width']
-            pipe_gap_center = ((pipes[0]['top'] + pipes[0]['bottom']) / 2) / state['screen_height']
-            distance_to_gap = abs(state['bird_y'] - pipe_gap_center) / state['screen_height']
+            pipe_gap_center_px = (pipes[0]['top'] + pipes[0]['bottom']) / 2
+            pipe_gap_center = pipe_gap_center_px / state['screen_height']
+            distance_to_gap = abs(state['bird_y'] - pipe_gap_center_px) / state['screen_height']
         else:
             pipe_x, pipe_gap_center, distance_to_gap = 1.0, 0.5, 0.5
         return np.array([bird_y, bird_velocity, pipe_x, pipe_gap_center, distance_to_gap])
